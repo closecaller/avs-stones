@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVS STONES — Premium Signboard Design Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;900&family=Oswald:wght@300;400;600;700&family=Playfair+Display:wght@400;700;900&family=Anton&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9973A;
+    --gold-light: #E8C46A;
+    --gold-bright: #FFD700;
+    --silver: #C0C0C0;
+    --dark: #0F0F0F;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    padding: 0;
+  }
+
+  /* ====== COVER PAGE ====== */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at 30% 50%, #2a1a00 0%, #0a0a0a 60%, #000 100%);
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+  .cover-content { position: relative; z-index: 2; text-align: center; padding: 60px 40px; }
+  .cover-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 15vw, 180px);
+    background: linear-gradient(135deg, #C9973A 0%, #FFD700 40%, #C9973A 70%, #8B6914 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 12px;
+    line-height: 0.9;
+    text-shadow: none;
+    filter: drop-shadow(0 0 40px rgba(201,151,58,0.4));
+    animation: shimmer 4s ease infinite;
+  }
+  @keyframes shimmer {
+    0%, 100% { filter: drop-shadow(0 0 30px rgba(201,151,58,0.3)); }
+    50% { filter: drop-shadow(0 0 60px rgba(255,215,0,0.6)); }
+  }
+  .cover-tagline {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(14px, 2.5vw, 22px);
+    letter-spacing: 6px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 16px;
+    font-weight: 300;
+    text-transform: uppercase;
+  }
+  .cover-divider {
+    width: 300px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 40px auto;
+  }
+  .cover-subtitle {
+    font-size: clamp(12px, 1.8vw, 16px);
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+  .cover-info {
+    display: flex;
+    gap: 60px;
+    justify-content: center;
+    margin-top: 50px;
+    flex-wrap: wrap;
+  }
+  .cover-info-item { text-align: center; }
+  .cover-info-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .cover-info-value {
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .design-count {
+    display: inline-block;
+    border: 1px solid rgba(201,151,58,0.4);
+    padding: 8px 30px;
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    margin-top: 40px;
+    text-transform: uppercase;
+  }
+
+  /* ====== SECTION DIVIDER ====== */
+  .section-header {
+    background: #0a0a0a;
+    padding: 40px;
+    text-align: center;
+    border-top: 3px solid var(--gold);
+    page-break-before: always;
+  }
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: rgba(201,151,58,0.15);
+    position: absolute;
+    right: 40px;
+    top: 20px;
+  }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 4px;
+    color: white;
+  }
+
+  /* ====== SIGNBOARD WRAPPER ====== */
+  .board-wrapper {
+    padding: 60px 40px;
+    background: #0d0d0d;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    page-break-inside: avoid;
+  }
+  .board-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .board-container {
+    width: 100%;
+    max-width: 1100px;
+    position: relative;
+  }
+  .board-frame {
+    width: 100%;
+    aspect-ratio: 10/3;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 30px 100px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.05);
+  }
+
+  /* ====== DESIGN 1: ROYAL BLACK & GOLD ====== */
+  .d1 {
+    background: #080808;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+  }
+  .d1::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(201,151,58,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 50%, rgba(201,151,58,0.1) 0%, transparent 40%),
+      repeating-linear-gradient(
+        105deg,
+        transparent 0%, transparent 48%,
+        rgba(201,151,58,0.06) 49%, rgba(201,151,58,0.06) 51%,
+        transparent 52%
+      );
+  }
+  .d1::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+  .d1-slab {
+    width: 18%;
+    height: 70%;
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+  .d1-slab-inner {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #2a2a2a 0%, #111 30%, #1e1e1e 60%, #333 80%, #222 100%);
+    border-radius: 3px;
+    box-shadow: 8px 8px 30px rgba(0,0,0,0.8), -2px -2px 15px rgba(201,151,58,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+  .d1-slab-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      70deg,
+      transparent 30%,
+      rgba(201,151,58,0.15) 40%,
+      rgba(255,215,0,0.05) 45%,
+      transparent 60%
+    );
+  }
+  .d1-slab-inner::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 20%;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(180deg, transparent, rgba(201,151,58,0.6), rgba(255,215,0,0.8), rgba(201,151,58,0.4), transparent);
+    transform: skewX(-10deg);
+  }
+  .d1-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 3;
+    padding: 3% 4%;
+  }
+  .d1-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 7vw, 72px);
+    letter-spacing: 8px;
+    background: linear-gradient(180deg, #fff 0%, #C9973A 40%, #FFD700 60%, #C9973A 80%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    filter: drop-shadow(0 0 20px rgba(255,215,0,0.4));
+    line-height: 1;
+  }
+  .d1-tagline {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(6px, 1.2vw, 11px);
+    letter-spacing: 3px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-top: 6px;
+    text-align: center;
+  }
+  .d1-divider {
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 6px auto;
+  }
+  .d1-services {
+    font-size: clamp(5px, 0.9vw, 9px);
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 2px;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .d1-contact {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(5px, 0.9vw, 9px);
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-align: center;
+    font-weight: 700;
+  }
+  .d1-address {
+    font-size: clamp(4px, 0.7vw, 7px);
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+    text-align: center;
+    margin-top: 3px;
+  }
+
+  /* ====== DESIGN 2: DARK BLUE CORPORATE ====== */
+  .d2 {
+    background: linear-gradient(135deg, #0a1628 0%, #1B3A6B 40%, #0d2245 70%, #071020 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    gap: 3%;
+  }
+  .d2::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(74,144,217,0.08) 0%, transparent 60%),
+      repeating-linear-gradient(35deg, transparent 0%, transparent 40%, rgba(255,255,255,0.02) 41%, transparent 42%);
+  }
+  .d2-left {
+    width: 22%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: relative;
+    z-index: 2;
+  }
+  .d2-slab {
+    height: 60px;
+    background: linear-gradient(135deg, #263859 0%, #1a2d4d 50%, #2d4a70 100%);
+    border-radius: 2px;
+    box-shadow: 6px 6px 20px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .d2-slab::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, rgba(255,255,255,0.05) 0%, transparent 50%);
+  }
+  .d2-slab:nth-child(2) { height: 80px; margin-left: -10px; }
+  .d2-slab:nth-child(3) { height: 50px; margin-left: 10px; }
+  .d2-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 3;
+  }
+  .d2-brand {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(24px, 6vw, 64px);
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: white;
+    text-align: center;
+    text-shadow: 0 0 40px rgba(74,144,217,0.5);
+    line-height: 1;
+  }
+  .d2-tagline {
+    font-size: clamp(6px, 1.1vw, 10px);
+    letter-spacing: 4px;
+    color: #4A90D9;
+    text-transform: uppercase;
+    margin: 4px 0;
+    text-align: center;
+  }
+  .d2-divider {
+    width: 50%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #4A90D9, var(--gold), transparent);
+    margin: 4px auto;
+  }
+  .d2-services {
+    font-size: clamp(4px, 0.8vw, 8px);
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 2px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .d2-contact { font-size: clamp(5px, 0.85vw, 8px); color: var(--gold); letter-spacing: 2px; text-align: center; font-weight: 700; margin-top: 3px; }
+  .d2-address { font-size: clamp(4px, 0.65vw, 6px); color: rgba(255,255,255,0.35); letter-spacing: 1px; text-align: center; margin-top: 2px; }
+  .d2-right {
+    width: 18%;
+    height: 75%;
+    background: linear-gradient(170deg, #1e3a6e 0%, #142a54 50%, #0f1f40 100%);
+    border-radius: 3px;
+    box-shadow: -6px 8px 25px rgba(0,0,0,0.6);
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+  }
+  .d2-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(74,144,217,0.15) 0%, transparent 50%, rgba(201,151,58,0.08) 100%);
+  }
+  .d2-right::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 15%;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg, transparent, rgba(74,144,217,0.5), rgba(201,151,58,0.4), transparent);
+  }
+
+  /* ====== DESIGN 3: WHITE MARBLE ====== */
+  .d3 {
+    background: linear-gradient(135deg, #f8f6f0 0%, #efefef 40%, #f5f2ea 70%, #eae8e0 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    gap: 3%;
+  }
+  .d3::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(25deg, transparent 0%, transparent 35%, rgba(0,0,0,0.015) 36%, transparent 37%),
+      repeating-linear-gradient(155deg, transparent 0%, transparent 45%, rgba(0,0,0,0.01) 46%, transparent 47%);
+  }
+  .d3-slab {
+    width: 20%;
+    height: 80%;
+    background: linear-gradient(160deg, #e8e0d0 0%, #d4cfc0 30%, #ccc8b8 60%, #e0dbd0 100%);
+    border-radius: 3px;
+    box-shadow: 10px 10px 30px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.5);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    z-index: 2;
+  }
+  .d3-slab::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(40deg, transparent 0%, transparent 20%, rgba(0,0,0,0.04) 21%, transparent 22%),
+      linear-gradient(160deg, rgba(255,255,255,0.3) 0%, transparent 50%);
+  }
+  .d3-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 3;
+    padding: 0 3%;
+  }
+  .d3-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 5.5vw, 58px);
+    font-weight: 900;
+    color: #1a1a1a;
+    text-align: center;
+    letter-spacing: 6px;
+    line-height: 1;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+  }
+  .d3-brand span {
+    background: linear-gradient(135deg, #8B6914, #C9973A, #FFD700, #C9973A);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .d3-tagline { font-size: clamp(5px, 1vw, 9px); letter-spacing: 3px; color: #8B6914; text-transform: uppercase; margin: 5px 0; text-align: center; }
+  .d3-divider { width: 55%; height: 1px; background: linear-gradient(90deg, transparent, #C9973A, transparent); margin: 4px auto; }
+  .d3-services { font-size: clamp(5px, 0.85vw, 8px); color: #555; letter-spacing: 2px; text-align: center; }
+  .d3-contact { font-size: clamp(5px, 0.9vw, 8px); color: #1a1a1a; font-weight: 700; letter-spacing: 2px; text-align: center; margin-top: 3px; }
+  .d3-address { font-size: clamp(3px, 0.65vw, 6px); color: #777; letter-spacing: 1px; text-align: center; margin-top: 2px; }
+
+  /* ====== DESIGN 4: INDUSTRIAL ====== */
+  .d4 {
+    background: #181818;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 0 4%;
+    gap: 3%;
+  }
+  .d4::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(90deg, transparent 0%, transparent 49px, rgba(255,255,255,0.02) 50px),
+      repeating-linear-gradient(0deg, transparent 0%, transparent 49px, rgba(255,255,255,0.015) 50px);
+  }
+  .d4-spotlight {
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 200%;
+    background: radial-gradient(ellipse, rgba(255,120,0,0.06) 0%, transparent 60%);
+  }
+  .d4-left {
+    width: 20%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    position: relative;
+    z-index: 2;
+  }
+  .d4-slab {
+    width: 100%;
+    height: 40px;
+    background: linear-gradient(135deg, #3a3a3a 0%, #222 40%, #2e2e2e 70%, #444 100%);
+    border-radius: 2px;
+    box-shadow: 4px 4px 15px rgba(0,0,0,0.7);
+    border-left: 3px solid #CC5500;
+  }
+  .d4-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 3;
+  }
+  .d4-badge {
+    font-size: clamp(4px, 0.75vw, 7px);
+    letter-spacing: 4px;
+    color: #CC5500;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    border: 1px solid rgba(204,85,0,0.4);
+    padding: 2px 10px;
+    text-align: center;
+  }
+  .d4-brand {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(26px, 6.5vw, 68px);
+    letter-spacing: 6px;
+    color: white;
+    text-align: center;
+    line-height: 1;
+    text-shadow: 0 0 30px rgba(204,85,0,0.3), 3px 3px 0 rgba(0,0,0,0.5);
+  }
+  .d4-divider {
+    width: 50%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #CC5500, transparent);
+    margin: 4px auto;
+  }
+  .d4-tagline { font-size: clamp(5px, 0.9vw, 8px); letter-spacing: 3px; color: #aaa; text-transform: uppercase; text-align: center; }
+  .d4-services { font-size: clamp(5px, 0.85vw, 8px); color: rgba(255,255,255,0.55); letter-spacing: 2px; text-align: center; margin-top: 3px; }
+  .d4-contact { font-size: clamp(5px, 0.85vw, 8px); color: #CC5500; font-weight: 700; letter-spacing: 2px; text-align: center; margin-top: 3px; }
+  .d4-address { font-size: clamp(3px, 0.6vw, 6px); color: rgba(255,255,255,0.3); letter-spacing: 1px; text-align: center; margin-top: 2px; }
+  .d4-sparks {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 4px;
+    background: radial-gradient(ellipse, rgba(255,200,0,0.3) 0%, transparent 70%);
+  }
+
+  /* ====== DESIGN 5: ULTRA MINIMAL ====== */
+  .d5 {
+    background: #2a2a2a;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 0 7%;
+    gap: 4%;
+  }
+  .d5::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(25deg, transparent 0%, transparent 40%, rgba(255,255,255,0.01) 41%, transparent 42%);
+  }
+  .d5-line-left {
+    position: absolute;
+    left: 6%;
+    top: 15%;
+    width: 1px;
+    height: 70%;
+    background: linear-gradient(180deg, transparent, var(--gold), transparent);
+  }
+  .d5-line-right {
+    position: absolute;
+    right: 6%;
+    top: 15%;
+    width: 1px;
+    height: 70%;
+    background: linear-gradient(180deg, transparent, var(--gold), transparent);
+  }
+  .d5-slab {
+    width: 14%;
+    height: 65%;
+    background: linear-gradient(160deg, #3a3a3a 0%, #2a2a2a 50%, #3d3d3d 100%);
+    border-radius: 3px;
+    box-shadow: 8px 8px 25px rgba(0,0,0,0.6);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    z-index: 2;
+  }
+  .d5-slab::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 50%);
+  }
+  .d5-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 3;
+    gap: 3px;
+  }
+  .d5-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(20px, 5vw, 52px);
+    font-weight: 900;
+    letter-spacing: 12px;
+    color: white;
+    text-align: center;
+    line-height: 1;
+  }
+  .d5-tagline { font-size: clamp(5px, 0.85vw, 8px); letter-spacing: 5px; color: var(--gold); text-transform: uppercase; text-align: center; }
+  .d5-divider { width: 40%; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-light), transparent); margin: 4px auto; }
+  .d5-services { font-size: clamp(4px, 0.75vw, 7px); color: rgba(255,255,255,0.4); letter-spacing: 3px; text-align: center; text-transform: uppercase; }
+  .d5-contact { font-size: clamp(5px, 0.8vw, 7px); color: rgba(255,255,255,0.6); letter-spacing: 2px; text-align: center; margin-top: 3px; }
+  .d5-address { font-size: clamp(3px, 0.6vw, 6px); color: rgba(255,255,255,0.25); letter-spacing: 1px; text-align: center; margin-top: 2px; }
+
+  /* ====== DESIGN 6: CINEMATIC 3D ====== */
+  .d6 {
+    background: #050505;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 0 4%;
+    gap: 2%;
+  }
+  .d6::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(212,175,55,0.08) 0%, transparent 55%);
+  }
+  .d6-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 35%;
+    background: linear-gradient(180deg, transparent, rgba(212,175,55,0.04));
+  }
+  .d6-slab {
+    width: 16%;
+    height: 80%;
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+  .d6-slab-face {
+    width: 85%;
+    height: 100%;
+    background: linear-gradient(160deg, #2a2a2a 0%, #111 40%, #1a1a1a 70%, #2e2e2e 100%);
+    border-radius: 2px;
+    box-shadow: 10px 10px 40px rgba(0,0,0,0.9), 0 0 20px rgba(212,175,55,0.1);
+    position: absolute;
+    overflow: hidden;
+  }
+  .d6-slab-face::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(255,255,255,0.08) 0%, transparent 40%);
+  }
+  .d6-slab-face::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 20%;
+    background: linear-gradient(0deg, rgba(212,175,55,0.15), transparent);
+  }
+  .d6-slab-shadow {
+    position: absolute;
+    bottom: -5px;
+    left: 10%;
+    width: 90%;
+    height: 8px;
+    background: radial-gradient(ellipse, rgba(212,175,55,0.2) 0%, transparent 70%);
+    filter: blur(3px);
+  }
+  .d6-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 3;
+    gap: 3px;
+  }
+  .d6-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 6.5vw, 70px);
+    letter-spacing: 10px;
+    background: linear-gradient(180deg, #fff 0%, #D4AF37 30%, #FFD700 50%, #D4AF37 70%, #8B6914 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    filter: drop-shadow(0 0 25px rgba(212,175,55,0.6));
+    line-height: 1;
+  }
+  .d6-tagline { font-size: clamp(5px, 1vw, 9px); letter-spacing: 4px; color: rgba(212,175,55,0.7); text-transform: uppercase; text-align: center; }
+  .d6-divider { width: 50%; height: 1px; background: linear-gradient(90deg, transparent, #D4AF37, transparent); margin: 4px auto; }
+  .d6-services { font-size: clamp(5px, 0.85vw, 8px); color: rgba(255,255,255,0.5); letter-spacing: 2px; text-align: center; }
+  .d6-contact { font-size: clamp(5px, 0.9vw, 8px); color: #D4AF37; font-weight: 700; letter-spacing: 2px; text-align: center; margin-top: 3px; }
+  .d6-address { font-size: clamp(3px, 0.6vw, 6px); color: rgba(255,255,255,0.3); letter-spacing: 1px; text-align: center; margin-top: 2px; }
+
+  /* ====== DESIGN 7: RED & BLACK ====== */
+  .d7 {
+    background: #080808;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    gap: 3%;
+  }
+  .d7::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(139,0,0,0.2) 0%, transparent 40%),
+      radial-gradient(ellipse at 80% 50%, rgba(139,0,0,0.15) 0%, transparent 35%),
+      radial-gradient(ellipse at 50% 50%, rgba(204,0,0,0.05) 0%, transparent 60%);
+  }
+  .d7-slab {
+    width: 16%;
+    height: 78%;
+    background: linear-gradient(150deg, #1a0505 0%, #0d0d0d 40%, #1a0808 70%, #220808 100%);
+    border-radius: 3px;
+    box-shadow: 8px 8px 30px rgba(0,0,0,0.9), 0 0 15px rgba(139,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    z-index: 2;
+  }
+  .d7-slab::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(204,0,0,0.15) 0%, transparent 40%);
+  }
+  .d7-slab::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 20%;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg, transparent, rgba(204,0,0,0.7), rgba(255,50,50,0.5), transparent);
+  }
+  .d7-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 3;
+    gap: 2px;
+  }
+  .d7-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 6.5vw, 70px);
+    letter-spacing: 8px;
+    color: white;
+    text-align: center;
+    line-height: 1;
+    text-shadow: 0 0 30px rgba(204,0,0,0.5), 0 0 60px rgba(204,0,0,0.2);
+  }
+  .d7-accent-line {
+    width: 70%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #CC0000, #FF3333, #CC0000, transparent);
+    margin: 3px auto;
+  }
+  .d7-tagline { font-size: clamp(5px, 1vw, 9px); letter-spacing: 3px; color: #CC0000; text-transform: uppercase; text-align: center; }
+  .d7-services { font-size: clamp(5px, 0.85vw, 8px); color: rgba(255,255,255,0.55); letter-spacing: 2px; text-align: center; margin-top: 2px; }
+  .d7-contact { font-size: clamp(5px, 0.9vw, 8px); color: #FF4444; font-weight: 700; letter-spacing: 2px; text-align: center; margin-top: 3px; }
+  .d7-address { font-size: clamp(3px, 0.6vw, 6px); color: rgba(255,255,255,0.3); letter-spacing: 1px; text-align: center; margin-top: 2px; }
+
+  /* ====== DESIGN 8: PREMIUM EXPORT ====== */
+  .d8 {
+    background: linear-gradient(135deg, #0d0e1c 0%, #1C1C2E 50%, #0f0f20 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    gap: 3%;
+  }
+  .d8::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(212,175,55,0.06) 0%, transparent 50%),
+      repeating-linear-gradient(45deg, transparent 0%, transparent 30%, rgba(255,255,255,0.01) 31%, transparent 32%);
+  }
+  .d8-ornament-left {
+    position: absolute;
+    left: 4%;
+    top: 10%;
+    width: 8%;
+    height: 80%;
+    border-left: 1px solid rgba(212,175,55,0.3);
+    border-top: 1px solid rgba(212,175,55,0.3);
+    border-bottom: 1px solid rgba(212,175,55,0.3);
+  }
+  .d8-ornament-right {
+    position: absolute;
+    right: 4%;
+    top: 10%;
+    width: 8%;
+    height: 80%;
+    border-right: 1px solid rgba(212,175,55,0.3);
+    border-top: 1px solid rgba(212,175,55,0.3);
+    border-bottom: 1px solid rgba(212,175,55,0.3);
+  }
+  .d8-slab {
+    width: 18%;
+    height: 72%;
+    background: linear-gradient(150deg, #1e2040 0%, #141428 40%, #1a1a35 70%, #202045 100%);
+    border-radius: 3px;
+    box-shadow: 8px 8px 25px rgba(0,0,0,0.8), 0 0 15px rgba(212,175,55,0.1);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    z-index: 2;
+  }
+  .d8-slab::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(212,175,55,0.1) 0%, transparent 40%);
+  }
+  .d8-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 3;
+    gap: 2px;
+  }
+  .d8-sub {
+    font-size: clamp(4px, 0.75vw, 7px);
+    letter-spacing: 5px;
+    color: rgba(212,175,55,0.6);
+    text-transform: uppercase;
+    text-align: center;
+    border-bottom: 1px solid rgba(212,175,55,0.2);
+    padding-bottom: 3px;
+    margin-bottom: 3px;
+  }
+  .d8-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 5.5vw, 60px);
+    font-weight: 900;
+    color: white;
+    text-align: center;
+    letter-spacing: 8px;
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(212,175,55,0.3);
+  }
+  .d8-brand span {
+    background: linear-gradient(135deg, #8B6914, #D4AF37, #FFD700, #D4AF37);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .d8-divider { width: 45%; height: 1px; background: linear-gradient(90deg, transparent, #D4AF37, transparent); margin: 4px auto; }
+  .d8-tagline { font-size: clamp(5px, 0.9vw, 8px); letter-spacing: 3px; color: rgba(255,255,255,0.6); text-transform: uppercase; text-align: center; }
+  .d8-services { font-size: clamp(5px, 0.8vw, 7px); color: rgba(255,255,255,0.4); letter-spacing: 2px; text-align: center; margin-top: 2px; }
+  .d8-contact { font-size: clamp(5px, 0.85vw, 8px); color: #D4AF37; font-weight: 700; letter-spacing: 2px; text-align: center; margin-top: 3px; }
+  .d8-address { font-size: clamp(3px, 0.6vw, 6px); color: rgba(255,255,255,0.3); letter-spacing: 1px; text-align: center; margin-top: 2px; }
+
+  /* ====== DESIGN META PANEL ====== */
+  .meta-panel {
+    width: 100%;
+    max-width: 1100px;
+    background: #161616;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 4px;
+    padding: 24px 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 40px;
+  }
+  .meta-item { display: flex; flex-direction: column; gap: 3px; }
+  .meta-key { font-size: 9px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; }
+  .meta-value { font-size: 12px; color: rgba(255,255,255,0.7); line-height: 1.4; }
+  .meta-divider { grid-column: 1 / -1; height: 1px; background: rgba(255,255,255,0.06); }
+  .print-note {
+    font-size: 10px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 2px;
+    text-align: center;
+    text-transform: uppercase;
+    max-width: 1100px;
+  }
+
+  /* ====== PRINT ====== */
+  @media print {
+    body { background: white; }
+    .board-wrapper { background: white; }
+    .section-header { page-break-before: always; background: #f0f0f0; }
+    .meta-panel { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-content">
+    <div class="cover-brand">AVS STONES</div>
+    <div class="cover-tagline">Signboard Design Collection</div>
+    <div class="cover-divider"></div>
+    <div class="cover-subtitle">8 Premium Concepts &nbsp;•&nbsp; 10ft × 3ft Format &nbsp;•&nbsp; Print Ready</div>
+    <div class="cover-info">
+      <div class="cover-info-item">
+        <div class="cover-info-label">Brand</div>
+        <div class="cover-info-value">AVS Stones</div>
+      </div>
+      <div class="cover-info-item">
+        <div class="cover-info-label">Contact</div>
+        <div class="cover-info-value">7349578255 | 9845421888</div>
+      </div>
+      <div class="cover-info-item">
+        <div class="cover-info-label">GSTIN</div>
+        <div class="cover-info-value">29QMCPS8432L1ZZ</div>
+      </div>
+    </div>
+    <div class="design-count">8 Designs Inside</div>
+  </div>
+</div>
+
+<!-- ============ DESIGN 1 ============ -->
+<div class="section-header" style="position:relative;">
+  <div class="section-num">01</div>
+  <div class="section-label">Design 01</div>
+  <div class="section-title">Royal Black &amp; Gold</div>
+</div>
+<div class="board-wrapper">
+  <div class="board-label">10ft × 3ft Signboard Preview — Royal Black &amp; Gold</div>
+  <div class="board-container">
+    <div class="board-frame">
+      <div class="d1">
+        <div class="d1-slab"><div class="d1-slab-inner"></div></div>
+        <div class="d1-center">
+          <div class="d1-brand">AVS STONES</div>
+          <div class="d1-tagline">Wholesale &amp; Retail Granite Hub</div>
+          <div class="d1-divider"></div>
+          <div class="d1-services">Granites • Slabs • Sinks • Tiles • All Kinds of Stones</div>
+          <div class="d1-contact">📞 7349578255 &nbsp;|&nbsp; 9845421888 &nbsp;&nbsp;•&nbsp;&nbsp; GSTIN: 29QMCPS8432L1ZZ</div>
+          <div class="d1-address">SY NO. 11/2, Kasaba Hobli, Nelamangala Taluk, Bengaluru Urban, Karnataka - 562123</div>
+        </div>
+        <div class="d1-slab" style="transform:scaleX(-1)"><div class="d1-slab-inner"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="meta-panel">
+    <div class="meta-item"><div class="meta-key">Theme</div><div class="meta-value">Black marble with golden vein cracks, cinematic lighting</div></div>
+    <div class="meta-item"><div class="meta-key">Typography</div><div class="meta-value">Bebas Neue (brand) + Montserrat (body) — Silver metallic effect</div></div>
+    <div class="meta-item"><div class="meta-key">Colors</div><div class="meta-value">Jet Black, Dark Gold #B8860B, Metallic Gold #D4AF37, Silver, White</div></div>
+    <div class="meta-item"><div class="meta-key">Best For</div><div class="meta-value">High-end luxury showroom entrance, premium highway display</div></div>
+  </div>
+  <div class="print-note">Fonts: Bebas Neue + Montserrat ExtraBold &nbsp;|&nbsp; Print resolution: 150–300 DPI at 10ft × 3ft</div>
+</div>
+
+<!-- ============ DESIGN 2 ============ -->
+<div class="section-header" style="position:relative;">
+  <div class="section-num">02</div>
+  <div class="section-label">Design 02</div>
+  <div class="section-title">Dark Blue Corporate Luxury</div>
+</div>
+<div class="board-wrapper">
+  <div class="board-label">10ft × 3ft Signboard Preview — Dark Blue Corporate</div>
+  <div class="board-container">
+    <div class="board-frame">
+      <div class="d2">
+        <div class="d2-left">
+          <div class="d2-slab"></div>
+          <div class="d2-slab"></div>
+          <div class="d2-slab"></div>
+        </div>
+        <div class="d2-center">
+          <div class="d2-brand">AVS STONES</div>
+          <div class="d2-tagline">Wholesale &amp; Retail Granite Hub</div>
+          <div class="d2-divider"></div>
+          <div class="d2-services">Granites • Slabs • Sinks • Tiles • All Kinds of Stones</div>
+          <div class="d2-contact">📞 7349578255 | 9845421888 &nbsp;•&nbsp; GSTIN: 29QMCPS8432L1ZZ</div>
+          <div class="d2-address">SY NO. 11/2, Kasaba Hobli, Nelamangala Taluk, Bengaluru Urban, Karnataka - 562123</div>
+        </div>
+        <div class="d2-right"></div>
+      </div>
+    </div>
+  </div>
+  <div class="meta-panel">
+    <div class="meta-item"><div class="meta-key">Theme</div><div class="meta-value">Royal blue + marble veins, floating slab reflections</div></div>
+    <div class="meta-item"><div class="meta-key">Typography</div><div class="meta-value">Oswald Bold — corporate, highly readable from distance</div></div>
+    <div class="meta-item"><div class="meta-key">Colors</div><div class="meta-value">Royal Blue #1B3A6B, Sky Blue #4A90D9, Gold accents, Silver, White</div></div>
+    <div class="meta-item"><div class="meta-key">Best For</div><div class="meta-value">Corporate showroom, B2B clients, professional wholesale identity</div></div>
+  </div>
+</div>
+
+<!-- ============ DESIGN 3 ============ -->
+<div class="section-header" style="position:relative;">
+  <div class="section-num">03</div>
+  <div class="section-label">Design 03</div>
+  <div class="section-title">White Marble Premium</div>
+</div>
+<div class="board-wrapper">
+  <div class="board-label">10ft × 3ft Signboard Preview — White Marble Premium</div>
+  <div class="board-container">
+    <div class="board-frame">
+      <div class="d3">
+        <div class="d3-slab"></div>
+        <div class="d3-center">
+          <div class="d3-brand">AVS <span>STONES</span></div>
+          <div class="d3-tagline">Wholesale &amp; Retail Granite Hub</div>
+          <div class="d3-divider"></div>
+          <div class="d3-services">Granites • Slabs • Sinks • Tiles • All Kinds of Stones</div>
+          <div class="d3-contact">📞 7349578255 | 9845421888 &nbsp;•&nbsp; GSTIN: 29QMCPS8432L1ZZ</div>
+          <div class="d3-address">SY NO. 11/2, Kasaba Hobli, Nelamangala Taluk, Bengaluru Urban, Karnataka - 562123</div>
+        </div>
+        <div class="d3-slab" style="transform:scaleX(-1)"></div>
+      </div>
+    </div>
+  </div>
+  <div class="meta-panel">
+    <div class="meta-item"><div class="meta-key">Theme</div><div class="meta-value">White Italian marble, grey veins, gold accents, soft luxury lighting</div></div>
+    <div class="meta-item"><div class="meta-key">Typography</div><div class="meta-value">Playfair Display 900 — elegant serif luxury feel</div></div>
+    <div class="meta-item"><div class="meta-key">Colors</div><div class="meta-value">Marble White #F5F5F5, Grey veins, Gold #C9973A, Black text</div></div>
+    <div class="meta-item"><div class="meta-key">Best For</div><div class="meta-value">Interior design clients, premium retail showroom, upscale branding</div></div>
+  </div>
+</div>
+
+<!-- ============ DESIGN 4 ============ -->
+<div class="section-header" style="position:relative;">
+  <div class="section-num">04</div>
+  <div class="section-label">Design 04</div>
+  <div class="section-title">Industrial Granite Factory</div>
+</div>
+<div class="board-wrapper">
+  <div class="board-label">10ft × 3ft Signboard Preview — Industrial Factory</div>
+  <div class="board-container">
+    <div class="board-frame">
+      <div class="d4">
+        <div class="d4-spotlight"></div>
+        <div class="d4-sparks"></div>
+        <div class="d4-left">
+          <div class="d4-slab"></div>
+          <div class="d4-slab" style="height:55px;margin-left:8px"></div>
+          <div class="d4-slab" style="height:35px"></div>
+        </div>
+        <div class="d4-center">
+          <div class="d4-badge">Factory Direct — Wholesale Prices</div>
+          <div class="d4-brand">AVS STONES</div>
+          <div class="d4-divider"></div>
+          <div class="d4-tagline">Granite Wholesale Hub</div>
+          <div class="d4-services">Granites • Slabs • Sinks • Tiles • All Kinds of Stones</div>
+          <div class="d4-contact">📞 7349578255 | 9845421888 &nbsp;•&nbsp; GSTIN: 29QMCPS8432L1ZZ</div>
+          <div class="d4-address">SY NO. 11/2, Kasaba Hobli, Nelamangala Taluk, Bengaluru Urban, Karnataka - 562123</div>
+        </div>
+        <div class="d4-left" style="align-items:flex-end">
+          <div class="d4-slab" style="height:45px;border-left:none;border-right:3px solid #CC5500"></div>
+          <div class="d4-slab" style="height:60px;border-left:none;border-right:3px solid #CC5500;margin-left:0;margin-right:8px"></div>
+          <div class="d4-slab" style="height:38px;border-left:none;border-right:3px solid #CC5500"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="meta-panel">
+    <div class="meta-item"><div class="meta-key">Theme</div><div class="meta-value">Industrial charcoal + stone textures, factory direct aesthetic</div></div>
+    <div class="meta-item"><div class="meta-key">Typography</div><div class="meta-value">Anton — strong, masculine, industrial weight</div></div>
+    <div class="meta-item"><div class="meta-key">Colors</div><div class="meta-value">Charcoal #2C2C2C, Industrial Orange #CC5500, Silver, White</div></div>
+    <div class="meta-item"><div class="meta-key">Best For</div><div class="meta-value">Wholesale market, factory gate, bulk buyer targeting</div></div>
+  </div>
+</div>
+
+<!-- ============ DESIGN 5 ============ -->
+<div class="section-header" style="position:relative;">
+  <div class="section-num">05</div>
+  <div class="section-label">Design 05</div>
+  <div class="section-title">Ultra Modern Minimal Luxury</div>
+</div>
+<div class="board-wrapper">
+  <div class="board-label">10ft × 3ft Signboard Preview — Ultra Modern Minimal</div>
+  <div class="board-container">
+    <div class="board-frame">
+      <div class="d5">
+        <div class="d5-line-left"></div>
+        <div class="d5-line-right"></div>
+        <div class="d5-slab"></div>
+        <div class="d5-center">
+          <div class="d5-brand">AVS STONES</div>
+          <div class="d5-tagline">Wholesale &amp; Retail Granite Hub</div>
+          <div class="d5-divider"></div>
+          <div class="d5-services">Granites &nbsp;•&nbsp; Slabs &nbsp;•&nbsp; Sinks &nbsp;•&nbsp; Tiles &nbsp;•&nbsp; All Kinds of Stones</div>
+          <div class="d5-contact">7349578255 &nbsp;|&nbsp; 9845421888 &nbsp;&nbsp;•&nbsp;&nbsp; GSTIN: 29QMCPS8432L1ZZ</div>
+          <div class="d5-address">SY NO. 11/2, Kasaba Hobli, Nelamangala Taluk, Bengaluru Urban, Karnataka - 562123</div>
+        </div>
+        <div class="d5-slab"></div>
+      </div>
+    </div>
+  </div>
+  <div class="meta-panel">
+    <div class="meta-item"><div class="meta-key">Theme</div><div class="meta-value">Matte charcoal, geometric gold lines, futuristic minimalism</div></div>
+    <div class="meta-item"><div class="meta-key">Typography</div><div class="meta-value">Montserrat 900 — modern, geometric, ultra-spaced</div></div>
+    <div class="meta-item"><div class="meta-key">Colors</div><div class="meta-value">Matte Charcoal #3A3A3A, Gold, White, Silver — 3-tone palette</div></div>
+    <div class="meta-item"><div class="meta-key">Best For</div><div class="meta-value">Premium architecture firm clients, luxury home builders</div></div>
+  </div>
+</div>
+
+<!-- ============ DESIGN 6 ============ -->
+<div class="section-header" style="position:relative;">
+  <div class="section-num">06</div>
+  <div class="section-label">Design 06</div>
+  <div class="section-title">Cinematic 3D Stone Showroom</div>
+</div>
+<div class="board-wrapper">
+  <div class="board-label">10ft × 3ft Signboard Preview — Cinematic 3D</div>
+  <div class="board-container">
+    <div class="board-frame">
+      <div class="d6">
+        <div class="d6-floor"></div>
+        <div class="d6-slab">
+          <div class="d6-slab-face"></div>
+          <div class="d6-slab-shadow"></div>
+        </div>
+        <div class="d6-slab" style="width:12%;height:65%;">
+          <div class="d6-slab-face"></div>
+          <div class="d6-slab-shadow"></div>
+        </div>
+        <div class="d6-center">
+          <div class="d6-brand">AVS STONES</div>
+          <div class="d6-tagline">Wholesale &amp; Retail Granite Hub</div>
+          <div class="d6-divider"></div>
+          <div class="d6-services">Granites • Slabs • Sinks • Tiles • All Kinds of Stones</div>
+          <div class="d6-contact">📞 7349578255 | 9845421888 &nbsp;•&nbsp; GSTIN: 29QMCPS8432L1ZZ</div>
+          <div class="d6-address">SY NO. 11/2, Kasaba Hobli, Nelamangala Taluk, Bengaluru Urban, Karnataka - 562123</div>
+        </div>
+        <div class="d6-slab" style="width:12%;height:65%;">
+          <div class="d6-slab-face"></div>
+          <div class="d6-slab-shadow"></div>
+        </div>
+        <div class="d6-slab">
+          <div class="d6-slab-face"></div>
+          <div class="d6-slab-shadow"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="meta-panel">
+    <div class="meta-item"><div class="meta-key">Theme</div><div class="meta-value">Cinema-black backdrop, 3D slab depth, gold glow typography</div></div>
+    <div class="meta-item"><div class="meta-key">Typography</div><div class="meta-value">Bebas Neue — metallic gradient with glow filter effect</div></div>
+    <div class="meta-item"><div class="meta-key">Colors</div><div class="meta-value">Cinema Black #050505, Bright Gold #D4AF37, Chrome silver</div></div>
+    <div class="meta-item"><div class="meta-key">Best For</div><div class="meta-value">Showroom entrance, trade fair stalls, maximum visual impact</div></div>
+  </div>
+</div>
+
+<!-- ============ DESIGN 7 ============ -->
+<div class="section-header" style="position:relative;">
+  <div class="section-num">07</div>
+  <div class="section-label">Design 07</div>
+  <div class="section-title">Red &amp; Black Power Design</div>
+</div>
+<div class="board-wrapper">
+  <div class="board-label">10ft × 3ft Signboard Preview — Red &amp; Black Power</div>
+  <div class="board-container">
+    <div class="board-frame">
+      <div class="d7">
+        <div class="d7-slab"></div>
+        <div class="d7-slab" style="height:60%;margin-left:8px"></div>
+        <div class="d7-center">
+          <div class="d7-brand">AVS STONES</div>
+          <div class="d7-accent-line"></div>
+          <div class="d7-tagline">Wholesale &amp; Retail Granite Hub</div>
+          <div class="d7-services">Granites • Slabs • Sinks • Tiles • All Kinds of Stones</div>
+          <div class="d7-contact">📞 7349578255 | 9845421888 &nbsp;•&nbsp; GSTIN: 29QMCPS8432L1ZZ</div>
+          <div class="d7-address">SY NO. 11/2, Kasaba Hobli, Nelamangala Taluk, Bengaluru Urban, Karnataka - 562123</div>
+        </div>
+        <div class="d7-slab" style="height:60%;margin-right:8px;transform:scaleX(-1)"></div>
+        <div class="d7-slab" style="transform:scaleX(-1)"></div>
+      </div>
+    </div>
+  </div>
+  <div class="meta-panel">
+    <div class="meta-item"><div class="meta-key">Theme</div><div class="meta-value">Black granite + deep red power accents, glowing edges</div></div>
+    <div class="meta-item"><div class="meta-key">Typography</div><div class="meta-value">Bebas Neue — red glow text-shadow, aggressive presence</div></div>
+    <div class="meta-item"><div class="meta-key">Colors</div><div class="meta-value">Pure Black, Dark Red #8B0000, Power Red #CC0000, Silver</div></div>
+    <div class="meta-item"><div class="meta-key">Best For</div><div class="meta-value">High-traffic highway, aggressive market presence, bold recall</div></div>
+  </div>
+</div>
+
+<!-- ============ DESIGN 8 ============ -->
+<div class="section-header" style="position:relative;">
+  <div class="section-num">08</div>
+  <div class="section-label">Design 08</div>
+  <div class="section-title">Premium Export Company Style</div>
+</div>
+<div class="board-wrapper">
+  <div class="board-label">10ft × 3ft Signboard Preview — Premium Export</div>
+  <div class="board-container">
+    <div class="board-frame">
+      <div class="d8">
+        <div class="d8-ornament-left"></div>
+        <div class="d8-ornament-right"></div>
+        <div class="d8-slab"></div>
+        <div class="d8-center">
+          <div class="d8-sub">Est. Premium Granite &amp; Marble</div>
+          <div class="d8-brand">AVS <span>STONES</span></div>
+          <div class="d8-divider"></div>
+          <div class="d8-tagline">Wholesale &amp; Retail Granite Hub</div>
+          <div class="d8-services">Granites • Slabs • Sinks • Tiles • All Kinds of Stones</div>
+          <div class="d8-contact">📞 7349578255 | 9845421888 &nbsp;•&nbsp; GSTIN: 29QMCPS8432L1ZZ</div>
+          <div class="d8-address">SY NO. 11/2, Kasaba Hobli, Nelamangala Taluk, Bengaluru Urban, Karnataka - 562123</div>
+        </div>
+        <div class="d8-slab" style="transform:scaleX(-1)"></div>
+      </div>
+    </div>
+  </div>
+  <div class="meta-panel">
+    <div class="meta-item"><div class="meta-key">Theme</div><div class="meta-value">Deep navy, ornamental gold borders, international export class</div></div>
+    <div class="meta-item"><div class="meta-key">Typography</div><div class="meta-value">Playfair Display 900 — old-money luxury, global brand feel</div></div>
+    <div class="meta-item"><div class="meta-key">Colors</div><div class="meta-value">Deep Navy #1C1C2E, Export Gold #D4AF37, Platinum #C0C0C0</div></div>
+    <div class="meta-item"><div class="meta-key">Best For</div><div class="meta-value">Export clients, international trade shows, premium positioning</div></div>
+  </div>
+  <div class="print-note" style="margin-top:8px;">All designs: 10ft × 3ft aspect ratio &nbsp;|&nbsp; Flex board / vinyl / ACP ready &nbsp;|&nbsp; Share with printer as-is or convert to PDF</div>
+</div>
+
+<!-- FOOTER -->
+<div style="background:#080808;padding:60px 40px;text-align:center;border-top:1px solid rgba(201,151,58,0.2);">
+  <div style="font-family:'Bebas Neue';font-size:32px;background:linear-gradient(135deg,#C9973A,#FFD700,#C9973A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:8px;">AVS STONES</div>
+  <div style="font-size:11px;letter-spacing:3px;color:rgba(255,255,255,0.3);margin-top:12px;text-transform:uppercase;">8 Premium Signboard Design Concepts &nbsp;•&nbsp; 10ft × 3ft &nbsp;•&nbsp; Print Ready</div>
+  <div style="font-size:10px;color:rgba(255,255,255,0.15);margin-top:8px;letter-spacing:2px;">7349578255 | 9845421888 &nbsp;•&nbsp; GSTIN: 29QMCPS8432L1ZZ</div>
+</div>
+
+</body>
+</html>
